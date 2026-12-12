@@ -1,0 +1,31 @@
+@'
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+**/.venv/
+venv/
+.env
+.env.*
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Next.js
+.next/
+node_modules/
+out/
+
+# Expo / React Native
+.expo/
+dist/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+'@ | Set-Content ..\.gitignore
