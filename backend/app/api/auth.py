@@ -6,7 +6,7 @@ from app.core.dependencies import get_db, get_current_user
 from app.models.user import User
 from app.schemas.auth import UserRegister, UserResponse
 from app.services.security import hash_password
-from app.schemas.auth import UserLogin, TokenResponse
+from app.schemas.auth import UserLogin, TokenResponse, UserUpdate
 from app.services.security import verify_password
 from app.services.auth import create_access_token
 
@@ -83,4 +83,25 @@ def login_user(user_data: UserLogin, db: Session = Depends(get_db)):
 def get_my_profile(
     current_user: User = Depends(get_current_user),
 ):
+    return current_user
+
+@router.patch("/me", response_model=UserResponse)
+def update_my_profile(
+    user_data: UserUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    updates = user_data.model_dump(exclude_unset=True)
+
+    if not updates or updates.get("full_name") is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please provide a new name",
+        )
+
+    current_user.full_name = updates["full_name"]
+
+    db.commit()
+    db.refresh(current_user)
+
     return current_user

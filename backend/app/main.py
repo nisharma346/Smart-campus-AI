@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
+from app.api.items import router as items_router
 
 app = FastAPI(
     title="Smart Campus AI",
@@ -10,6 +11,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(items_router, prefix="/api/v1")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
