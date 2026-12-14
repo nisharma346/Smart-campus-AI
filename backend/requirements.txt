@@ -8,3 +8,5 @@ python-multipart
 pillow
 httpx
 pytest
+pwdlib[argon2]
+PyJWT
