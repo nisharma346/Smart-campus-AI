@@ -1,300 +1,322 @@
-
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
+import { useLanguage } from "@/components/AppProviders";
+import { translations } from "@/lib/translations";
+
+function BackpackIllustration({
+  color,
+  label,
+}: {
+  color: string;
+  label: string;
+}) {
+  return (
+    <svg
+      aria-label={label}
+      className="h-14 w-14"
+      fill="none"
+      role="img"
+      viewBox="0 0 64 64"
+    >
+      <path
+        d="M22 18v-3a10 10 0 0 1 20 0v3"
+        stroke={color}
+        strokeLinecap="round"
+        strokeWidth="5"
+      />
+      <path
+        d="M16 23a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6l4 28a6 6 0 0 1-6 7H18a6 6 0 0 1-6-7l4-28Z"
+        fill={color}
+      />
+      <path
+        d="M20 36a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4v-9Z"
+        fill="white"
+        fillOpacity=".18"
+        stroke="white"
+        strokeOpacity=".8"
+        strokeWidth="2"
+      />
+      <path
+        d="M28 39h8"
+        stroke="white"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
-  const [language, setLanguage] = useState<"en" | "hi">("en");
-
-  const content = {
-    en: {
-      nav1: "Home",
-      nav2: "How it works",
-      nav3: "Browse items",
-      login: "Sign in",
-      signup: "Get started",
-      badge: "SMART CAMPUS • AI POWERED",
-      title1: "Lost something?",
-      title2: "Let's find it",
-      title3: "together.",
-      description:
-        "A smarter way to reconnect students, faculty and staff with their lost belongings across campus.",
-      lost: "I lost something",
-      found: "I found something",
-      search: "Search lost or found items...",
-      searchButton: "Search",
-      trusted: "Built for a safer, smarter campus",
-      sectionBadge: "SIMPLE. SMART. CONNECTED.",
-      sectionTitle: "Finding lost things, made easier.",
-      sectionDescription:
-        "Our AI-powered platform helps connect lost and found reports using intelligent matching.",
-      feature1: "Report an item",
-      feature1d: "Tell us what you lost or found. Add a description and photo.",
-      feature2: "AI finds matches",
-      feature2d: "Our AI compares descriptions and identifies potential matches.",
-      feature3: "Reconnect safely",
-      feature3d: "Review possible matches and verify ownership before handover.",
-      recent: "Campus activity",
-      recentTitle: "A smarter campus starts here.",
-      recentDescription:
-        "Every report brings a lost belonging one step closer to its owner.",
-      cta: "Have you lost or found something?",
-      ctaDescription:
-        "Don't wait. Submit a report and let Smart Campus AI help.",
-      ctaButton: "Report an item",
-      footer: "Making campus life a little easier, one reunion at a time.",
-    },
-    hi: {
-      nav1: "होम",
-      nav2: "यह कैसे काम करता है",
-      nav3: "वस्तुएँ देखें",
-      login: "लॉग इन",
-      signup: "शुरू करें",
-      badge: "स्मार्ट कैंपस • AI आधारित",
-      title1: "कुछ खो गया है?",
-      title2: "आइए उसे",
-      title3: "मिलकर खोजें।",
-      description:
-        "कैंपस में छात्रों, शिक्षकों और कर्मचारियों को उनकी खोई हुई वस्तुओं से दोबारा जोड़ने का एक स्मार्ट तरीका।",
-      lost: "मेरी वस्तु खो गई",
-      found: "मुझे वस्तु मिली",
-      search: "खोई या मिली वस्तु खोजें...",
-      searchButton: "खोजें",
-      trusted: "एक सुरक्षित और स्मार्ट कैंपस के लिए",
-      sectionBadge: "आसान। स्मार्ट। जुड़ा हुआ।",
-      sectionTitle: "खोई हुई वस्तु खोजना अब आसान।",
-      sectionDescription:
-        "हमारा AI प्लेटफॉर्म विवरणों का मिलान करके खोई और मिली वस्तुओं को जोड़ने में मदद करता है।",
-      feature1: "वस्तु की जानकारी दें",
-      feature1d: "बताएँ कि आपने क्या खोया या पाया। विवरण और फोटो जोड़ें।",
-      feature2: "AI मिलान खोजेगा",
-      feature2d: "हमारा AI विवरणों की तुलना करके संभावित मिलान खोजता है।",
-      feature3: "सुरक्षित रूप से वापस पाएँ",
-      feature3d: "संभावित मिलान देखें और वस्तु लेने से पहले मालिकाना सत्यापित करें।",
-      recent: "कैंपस गतिविधियाँ",
-      recentTitle: "स्मार्ट कैंपस की शुरुआत यहाँ से।",
-      recentDescription:
-        "हर नई रिपोर्ट खोई हुई वस्तु को उसके मालिक के करीब लाती है।",
-      cta: "क्या आपने कुछ खोया या पाया है?",
-      ctaDescription:
-        "इंतज़ार न करें। रिपोर्ट दर्ज करें और Smart Campus AI की मदद लें।",
-      ctaButton: "वस्तु की रिपोर्ट करें",
-      footer: "हर पुनर्मिलन के साथ कैंपस जीवन को थोड़ा आसान बनाते हुए।",
-    },
-  };
-
-  const t = content[language];
+  const { language } = useLanguage();
+  const t = translations[language];
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-2xl text-white shadow-lg shadow-blue-200">
-              ✦
-            </div>
+    <>
+      <SiteHeader activePage="home" />
+      <main className="min-h-screen bg-brand-white text-brand-deep" id="top">
+        <section className="relative overflow-hidden bg-brand-light">
+          <div
+            aria-hidden="true"
+            className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-white/70 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-pink-200/50 blur-3xl"
+          />
+
+          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
             <div>
-              <h1 className="text-lg font-extrabold tracking-tight">
-                Smart Campus <span className="text-blue-600">AI</span>
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-4 py-2 text-xs font-extrabold tracking-wider text-brand-deep shadow-sm">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#16A085]"
+                />
+                {t.badge}
+              </div>
+
+              <h1 className="max-w-2xl text-5xl font-black leading-[1.12] tracking-tight text-brand-deep sm:text-6xl lg:text-7xl">
+                {t.title1}
+                <br />
+                {t.title2}
+                <br />
+                <span className="text-brand-pink">{t.title3}</span>
               </h1>
-              <p className="text-[10px] font-semibold tracking-[2px] text-slate-400">
-                LOST & FOUND PLATFORM
+
+              <p className="mt-7 max-w-xl text-lg leading-8 text-slate-700">
+                {t.description}
               </p>
+
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link
+                  className="rounded-xl bg-brand-pink px-6 py-4 font-bold text-white shadow-lg shadow-pink-200 transition duration-200 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep"
+                  href="/report/lost"
+                >
+                  ↗ {t.lost}
+                </Link>
+                <Link
+                  className="rounded-xl border border-pink-200 bg-white px-6 py-4 font-bold text-brand-deep transition duration-200 hover:-translate-y-0.5 hover:border-brand-pink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink"
+                  href="/report/found"
+                >
+                  + {t.found}
+                </Link>
+              </div>
+
+              <div className="mt-9 flex items-center gap-3 text-sm font-medium text-slate-600">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E4F5F0] font-bold text-[#0B6654]">
+                  ✓
+                </span>
+                {t.trusted}
+              </div>
             </div>
-          </a>
 
-          <div className="hidden items-center gap-8 md:flex">
-            <a href="#" className="text-sm font-semibold text-blue-600">{t.nav1}</a>
-            <a href="#how-it-works" className="text-sm font-medium text-slate-600 hover:text-blue-600">{t.nav2}</a>
-            <a href="#activity" className="text-sm font-medium text-slate-600 hover:text-blue-600">{t.nav3}</a>
+            <div className="relative mx-auto w-full max-w-lg">
+              <div className="rounded-[2rem] border border-white bg-white p-5 shadow-2xl shadow-pink-200/70 sm:p-8">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold tracking-wide text-slate-500">
+                      {t.smartMatching}
+                    </p>
+                    <h2 className="mt-1 text-xl font-extrabold text-brand-deep">
+                      {t.matchCenter}
+                    </h2>
+                  </div>
+                  <span className="rounded-full bg-[#E4F5F0] px-3 py-1 text-xs font-bold text-[#0B6654]">
+                    <span aria-hidden="true" className="mr-1">
+                      ●
+                    </span>
+                    {t.active}
+                  </span>
+                </div>
+
+                <div className="mt-8 grid grid-cols-2 gap-4">
+                  <div className="rounded-2xl bg-blue-50 p-4 sm:p-5">
+                    <BackpackIllustration
+                      color="#2878C8"
+                      label={t.blueLostBagAlt}
+                    />
+                    <p className="mt-4 text-sm font-bold text-brand-deep">
+                      {t.lostItem}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-600">
+                      {t.blackBackpack}
+                    </p>
+                    <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#2878C8]">
+                      {t.reportedLabel}
+                    </span>
+                  </div>
+                  <div className="rounded-2xl bg-emerald-50 p-4 sm:p-5">
+                    <BackpackIllustration
+                      color="#16856B"
+                      label={t.tealFoundBagAlt}
+                    />
+                    <p className="mt-4 text-sm font-bold text-brand-deep">
+                      {t.foundItem}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-600">
+                      {t.blackCollegeBag}
+                    </p>
+                    <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#16856B]">
+                      {t.foundLabel}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="my-5 flex items-center justify-center gap-3">
+                  <div className="h-px flex-1 bg-pink-100" />
+                  <span className="rounded-full bg-brand-pink px-4 py-2 text-xs font-bold text-white shadow-md shadow-pink-200">
+                    ✦ {t.aiMatch}
+                  </span>
+                  <div className="h-px flex-1 bg-pink-100" />
+                </div>
+
+                <div className="rounded-2xl border border-[#B8E5D8] bg-[#F0FAF7] p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-brand-deep">
+                      {t.potentialMatch}
+                    </span>
+                    <span className="text-sm font-extrabold text-[#0B6654]">
+                      82.9%
+                    </span>
+                  </div>
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#D4EFE6]">
+                    <div className="h-full w-[82.9%] rounded-full bg-[#16A085]" />
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-slate-600">
+                    {t.matchDisclaimer}
+                  </p>
+                </div>
+              </div>
+
+              <div className="absolute -right-3 -top-5 rounded-2xl bg-white px-4 py-3 shadow-xl sm:-right-7">
+                <span aria-hidden="true" className="text-xl">
+                  ✦
+                </span>
+                <span className="ml-2 text-sm font-bold text-brand-deep">
+                  {t.aiPowered}
+                </span>
+              </div>
+            </div>
           </div>
+        </section>
 
-          <div className="flex items-center gap-2">
+        <section
+          aria-label={t.searchItems}
+          className="relative z-10 mx-auto -mt-8 max-w-5xl px-5"
+        >
+          <form
+            action="/items"
+            className="flex flex-col gap-3 rounded-2xl border border-pink-100 bg-white p-4 shadow-xl shadow-pink-100/80 sm:flex-row sm:items-center sm:p-5"
+            method="get"
+          >
+            <span aria-hidden="true" className="px-2 text-2xl text-brand-pink">
+              ⌕
+            </span>
+            <input
+              aria-label={t.search}
+              className="min-w-0 flex-1 rounded-lg px-2 py-3 text-sm text-brand-deep outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-brand-pink"
+              name="q"
+              placeholder={t.search}
+              type="search"
+            />
             <button
-              onClick={() => setLanguage(language === "en" ? "hi" : "en")}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl bg-brand-pink px-7 py-3.5 text-center text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep"
+              type="submit"
             >
-              {language === "en" ? "हिंदी" : "English"}
+              {t.searchButton} →
             </button>
-            <a
-              href="http://127.0.0.1:8000/docs"
-              target="_blank"
-              className="hidden rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700 sm:block"
-            >
-              {t.login}
-            </a>
-          </div>
-        </div>
-      </nav>
+          </form>
+        </section>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#eef4ff]">
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-indigo-200/40 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-extrabold tracking-wider text-blue-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-green-500" />
-              {t.badge}
-            </div>
-
-            <h2 className="max-w-2xl text-5xl font-black leading-[1.12] tracking-tight sm:text-6xl lg:text-7xl">
-              {t.title1}
-              <br />
-              {t.title2}
-              <br />
-              <span className="text-blue-600">{t.title3}</span>
-            </h2>
-
-            <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
-              {t.description}
+        <section
+          className="mx-auto max-w-7xl px-5 py-24 lg:px-8"
+          id="how-it-works"
+        >
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-extrabold tracking-[3px] text-brand-pink">
+              {t.sectionBadge}
             </p>
-
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a
-                href="#report"
-                className="rounded-xl bg-blue-600 px-6 py-4 font-bold text-white shadow-xl shadow-blue-200 transition hover:-translate-y-1 hover:bg-blue-700"
-              >
-                ↗ {t.lost}
-              </a>
-              <a
-                href="#report"
-                className="rounded-xl border border-slate-300 bg-white px-6 py-4 font-bold text-slate-800 transition hover:-translate-y-1 hover:border-blue-400"
-              >
-                + {t.found}
-              </a>
-            </div>
-
-            <div className="mt-9 flex items-center gap-3 text-sm font-medium text-slate-500">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
-              {t.trusted}
-            </div>
+            <h2 className="mt-4 text-3xl font-black tracking-tight text-brand-deep sm:text-4xl">
+              {t.sectionTitle}
+            </h2>
+            <p className="mt-5 leading-7 text-slate-600">
+              {t.sectionDescription}
+            </p>
           </div>
 
-          {/* Illustration */}
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="rounded-[2rem] border border-white bg-white p-5 shadow-2xl shadow-blue-200/60 sm:p-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-semibold text-slate-400">SMART MATCHING</p>
-                  <h3 className="mt-1 text-xl font-extrabold">AI Match Center</h3>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {[
+              { icon: "01", number: "01", title: t.feature1, desc: t.feature1d },
+              { icon: "✦", number: "02", title: t.feature2, desc: t.feature2d },
+              { icon: "✓", number: "03", title: t.feature3, desc: t.feature3d },
+            ].map((feature) => (
+              <div
+                className="rounded-3xl border border-pink-100 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-pink-100/80"
+                key={feature.number}
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-light text-2xl font-black text-brand-pink">
+                  {feature.icon}
                 </div>
-                <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700">● Active</span>
+                <p className="mt-7 text-xs font-extrabold tracking-widest text-brand-pink">
+                  {t.stepLabel} {feature.number}
+                </p>
+                <h3 className="mt-3 text-xl font-extrabold text-brand-deep">
+                  {feature.title}
+                </h3>
+                <p className="mt-3 leading-7 text-slate-600">{feature.desc}</p>
               </div>
+            ))}
+          </div>
+        </section>
 
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-blue-50 p-5">
-                  <div className="text-4xl">🎒</div>
-                  <p className="mt-4 text-sm font-bold">Lost item</p>
-                  <p className="mt-1 text-xs text-slate-500">Black backpack</p>
-                  <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-blue-700">Reported</span>
-                </div>
-                <div className="rounded-2xl bg-orange-50 p-5">
-                  <div className="text-4xl">🎒</div>
-                  <p className="mt-4 text-sm font-bold">Found item</p>
-                  <p className="mt-1 text-xs text-slate-500">Black college bag</p>
-                  <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-orange-700">Found</span>
-                </div>
-              </div>
-
-              <div className="my-5 flex items-center justify-center gap-3">
-                <div className="h-px flex-1 bg-slate-200" />
-                <span className="rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-blue-200">✦ AI MATCH</span>
-                <div className="h-px flex-1 bg-slate-200" />
-              </div>
-
-              <div className="rounded-2xl border border-green-200 bg-green-50 p-5">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800">Potential match</span>
-                  <span className="text-sm font-extrabold text-green-700">82.9%</span>
-                </div>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-green-100">
-                  <div className="h-full w-[82.9%] rounded-full bg-green-500" />
-                </div>
-                <p className="mt-3 text-xs leading-5 text-slate-500">
-                  Illustrative example only. A similarity score is not proof of ownership.
+        <section className="bg-brand-deep px-5 py-20 text-white" id="activity">
+          <div className="mx-auto max-w-7xl">
+            <p className="text-xs font-bold tracking-[3px] text-pink-200">
+              {t.recent}
+            </p>
+            <div className="mt-4 grid gap-10 md:grid-cols-2 md:items-center">
+              <div>
+                <h2 className="text-3xl font-black sm:text-4xl">
+                  {t.recentTitle}
+                </h2>
+                <p className="mt-5 max-w-lg leading-7 text-pink-100">
+                  {t.recentDescription}
                 </p>
               </div>
-            </div>
-
-            <div className="absolute -right-3 -top-5 rounded-2xl bg-white px-4 py-3 shadow-xl sm:-right-7">
-              <span className="text-xl">✨</span>
-              <span className="ml-2 text-sm font-bold">AI Powered</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Search */}
-      <section className="relative z-10 mx-auto -mt-8 max-w-5xl px-5">
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/70 sm:flex-row sm:items-center sm:p-5">
-          <span className="px-2 text-2xl">⌕</span>
-          <input
-            type="search"
-            placeholder={t.search}
-            className="min-w-0 flex-1 rounded-lg px-2 py-3 text-sm outline-none placeholder:text-slate-400"
-          />
-          <a href="#activity" className="rounded-xl bg-blue-600 px-7 py-3.5 text-center text-sm font-bold text-white hover:bg-blue-700">
-            {t.searchButton} →
-          </a>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-extrabold tracking-[3px] text-blue-600">{t.sectionBadge}</p>
-          <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{t.sectionTitle}</h2>
-          <p className="mt-5 leading-7 text-slate-500">{t.sectionDescription}</p>
-        </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {[
-            { icon: "📝", number: "01", title: t.feature1, desc: t.feature1d, color: "bg-blue-50" },
-            { icon: "✦", number: "02", title: t.feature2, desc: t.feature2d, color: "bg-purple-50" },
-            { icon: "🤝", number: "03", title: t.feature3, desc: t.feature3d, color: "bg-green-50" },
-          ].map((feature) => (
-            <div key={feature.number} className="rounded-3xl border border-slate-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl">
-              <div className={`flex h-16 w-16 items-center justify-center rounded-2xl text-3xl ${feature.color}`}>
-                {feature.icon}
+              <div
+                className="rounded-3xl border border-white/15 bg-white/10 p-7 shadow-xl shadow-black/10"
+                id="report"
+              >
+                <div
+                  aria-hidden="true"
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-2xl text-pink-200"
+                >
+                  ⌕
+                </div>
+                <h3 className="mt-4 text-2xl font-extrabold">{t.cta}</h3>
+                <p className="mt-3 leading-7 text-pink-100">
+                  {t.ctaDescription}
+                </p>
+                <Link
+                  className="mt-6 inline-flex rounded-xl bg-brand-pink px-6 py-3.5 font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  href="/report/lost"
+                >
+                  {t.ctaButton} →
+                </Link>
               </div>
-              <p className="mt-7 text-xs font-extrabold tracking-widest text-blue-600">STEP {feature.number}</p>
-              <h3 className="mt-3 text-xl font-extrabold">{feature.title}</h3>
-              <p className="mt-3 leading-7 text-slate-500">{feature.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Activity / CTA */}
-      <section id="activity" className="bg-slate-900 px-5 py-20 text-white">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-[3px] text-blue-300">{t.recent}</p>
-          <div className="mt-4 grid gap-10 md:grid-cols-2 md:items-center">
-            <div>
-              <h2 className="text-3xl font-black sm:text-4xl">{t.recentTitle}</h2>
-              <p className="mt-5 max-w-lg leading-7 text-slate-300">{t.recentDescription}</p>
-            </div>
-            <div id="report" className="rounded-3xl border border-white/10 bg-white/5 p-7">
-              <div className="text-3xl">🔎</div>
-              <h3 className="mt-4 text-2xl font-extrabold">{t.cta}</h3>
-              <p className="mt-3 leading-7 text-slate-300">{t.ctaDescription}</p>
-              <a href="http://127.0.0.1:8000/docs" target="_blank" className="mt-6 inline-flex rounded-xl bg-blue-500 px-6 py-3.5 font-bold text-white transition hover:bg-blue-400">
-                {t.ctaButton} →
-              </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Footer */}
-      <footer className="bg-slate-950 px-5 py-8 text-center text-sm text-slate-400">
+      <footer className="bg-brand-deep px-5 py-8 text-center text-sm text-pink-100">
         <p className="font-bold text-white">Smart Campus AI</p>
         <p className="mt-2">{t.footer}</p>
-        <p className="mt-4 text-xs">© 2026 Smart Campus AI. All rights reserved.</p>
+        <p className="mt-4 text-xs text-pink-200">
+          © 2026 Smart Campus AI. All rights reserved.
+        </p>
       </footer>
-    </main>
+    </>
   );
 }
