@@ -17,27 +17,47 @@ export default function ReportForm({ status }: { status: Item["status"] }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setPending(true);
     setError("");
 
     const formData = new FormData(event.currentTarget);
+    const title = String(formData.get("title") ?? "").trim();
+    const description = String(formData.get("description") ?? "").trim();
+    const category = String(formData.get("category") ?? "").trim();
+    const location = String(formData.get("location") ?? "").trim();
     const rawImageUrl = String(formData.get("image_url") ?? "").trim();
     const imageUrl = rawImageUrl ? getSafeHttpUrl(rawImageUrl) : null;
+
+    const validationError =
+      title.length < 2 || title.length > 150
+        ? t.titleRequired
+        : description.length < 5
+          ? t.descriptionRequired
+          : category.length < 2 || category.length > 100
+            ? t.categoryRequired
+            : location.length < 2 || location.length > 255
+              ? t.locationRequired
+              : "";
+
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
     if (rawImageUrl && !imageUrl) {
       setError(t.imageUrlInvalid);
-      setPending(false);
       return;
     }
 
     const payload: ItemInput = {
-      title: String(formData.get("title") ?? "").trim(),
-      description: String(formData.get("description") ?? "").trim(),
-      category: String(formData.get("category") ?? "").trim(),
-      location: String(formData.get("location") ?? "").trim(),
+      title,
+      description,
+      category,
+      location,
       image_url: imageUrl,
       status,
     };
 
+    setPending(true);
     try {
       const item = await api.createItem(payload);
       setCreatedItem(item);

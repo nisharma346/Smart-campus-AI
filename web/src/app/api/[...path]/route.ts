@@ -120,7 +120,7 @@ async function handle(request: Request, context: RouteContext) {
       500,
     );
   }
-  if (routePath === "items/") {
+  if (routePath === "items") {
     const statusFilter = new URL(request.url).searchParams.get("status_filter");
     if (statusFilter) {
       target.searchParams.set("status_filter", statusFilter);

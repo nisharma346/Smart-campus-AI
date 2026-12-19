@@ -211,6 +211,17 @@ export default function ItemDetails({ id }: { id: number }) {
                         key={match.item_id}
                       >
                         <div>
+                          <span
+                            className={`mb-2 inline-flex rounded-full px-3 py-1 text-xs font-bold ${
+                              match.status === "lost"
+                                ? "bg-blue-50 text-[#205F9D]"
+                                : "bg-[#E4F5F0] text-[#0B6654]"
+                            }`}
+                          >
+                            {match.status === "lost"
+                              ? t.statusLost
+                              : t.statusFound}
+                          </span>
                           <Link
                             className="font-bold text-brand-deep hover:text-brand-pink hover:underline"
                             href={`/items/${match.item_id}`}

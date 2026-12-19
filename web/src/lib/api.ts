@@ -23,6 +23,7 @@ export interface ItemMatch {
   title: string;
   category: string;
   location: string;
+  status: Item["status"];
   similarity_score: number;
   result: string;
 }

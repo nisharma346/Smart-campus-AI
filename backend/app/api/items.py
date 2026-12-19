@@ -177,6 +177,7 @@ def find_item_matches(
                 "title": candidate.title,
                 "category": candidate.category,
                 "location": candidate.location,
+                "status": candidate.status,
                 "similarity_score": result["similarity_score"],
                 "result": result["result"],
             })

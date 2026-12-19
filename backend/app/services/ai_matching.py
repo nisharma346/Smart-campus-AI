@@ -1,4 +1,6 @@
-﻿import httpx
+import math
+
+import httpx
 
 
 AI_ENGINE_URL = "http://127.0.0.1:8001/api/v1/matching/"
@@ -25,7 +27,35 @@ def get_ai_match_score(lost_item, found_item):
             timeout=60.0,
         )
         response.raise_for_status()
-        return response.json()
+        try:
+            result = response.json()
+        except ValueError as error:
+            raise RuntimeError("AI Engine returned an invalid response") from error
+
+        if not isinstance(result, dict):
+            raise RuntimeError("AI Engine returned an invalid response")
+
+        similarity_score = result.get("similarity_score")
+        match_result = result.get("result")
+        if (
+            isinstance(similarity_score, bool)
+            or not isinstance(similarity_score, (int, float))
+            or not isinstance(match_result, str)
+        ):
+            raise RuntimeError("AI Engine returned an invalid response")
+
+        try:
+            similarity_score = float(similarity_score)
+        except OverflowError as error:
+            raise RuntimeError("AI Engine returned an invalid response") from error
+
+        if not math.isfinite(similarity_score):
+            raise RuntimeError("AI Engine returned an invalid response")
+
+        return {
+            "similarity_score": similarity_score,
+            "result": match_result,
+        }
 
     except httpx.TimeoutException as error:
         raise RuntimeError("AI Engine request timed out") from error

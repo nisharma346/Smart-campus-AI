@@ -174,14 +174,11 @@ export default function Home() {
                 <div className="rounded-2xl border border-[#B8E5D8] bg-[#F0FAF7] p-5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-brand-deep">
-                      {t.potentialMatch}
+                      {t.illustrativePreview}
                     </span>
-                    <span className="text-sm font-extrabold text-[#0B6654]">
-                      82.9%
+                    <span className="rounded-full bg-[#E4F5F0] px-3 py-1 text-xs font-bold text-[#0B6654]">
+                      {t.illustrativeOnly}
                     </span>
-                  </div>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#D4EFE6]">
-                    <div className="h-full w-[82.9%] rounded-full bg-[#16A085]" />
                   </div>
                   <p className="mt-3 text-xs leading-5 text-slate-600">
                     {t.matchDisclaimer}
